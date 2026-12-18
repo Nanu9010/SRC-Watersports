@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  mfaEnabled   Boolean   @default(false)
+  mfaSecret    String?
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Experience {
+  id                 String        @id @default(cuid())
+  slug               String        @unique
+  legacyPath         String?       @unique
+  kind               String        // "PACKAGE" | "RIDE"
+  title              String
+  subtitle           String
+  description        String
+  destination        String        // "GOA" | "MALVAN" | "BOTH"
+  locationLabel      String
+  durationLabel      String
+  rideTimeLabel      String?
+  totalTimeLabel     String?
+  priceBasis         String        // "PER_PERSON" | "PER_RIDE" | "PER_GROUP" | "STARTING_FROM" | "QUOTE_ONLY"
+  priceInr           Int?          // null when QUOTE_ONLY
+  groupMin           Int           @default(1)
+  groupMax           Int?
+  discountLabel      String?
+  discountAmountInr  Int           @default(0)
+  status             String        @default("PUBLISHED") // "PUBLISHED" | "DRAFT" | "ARCHIVED"
+  availabilityStatus String        @default("AVAILABLE") // "AVAILABLE" | "LIMITED" | "SEASONAL" | "ASK_SRC"
+  featured           Boolean       @default(false)
+  sortOrder          Int           @default(0)
+  heroImage          String
+  heroAlt            String
+  inclusionsJson     String        @default("[]") // string[]
+  exclusionsJson     String        @default("[]") // string[]
+  extrasJson         String        @default("[]") // { id, name, priceInr, basis }[]
+  scheduleText       String        @default("")
+  meetingPoint       String        @default("")
+  restrictionsText   String        @default("")
+  cancellationText   String        @default("")
+  seoTitle           String?
+  seoDescription     String?
+  blockedDates       BlockedDate[]
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+}
+
+model BlockedDate {
+  id           String      @id @default(cuid())
+  date         String      // YYYY-MM-DD (IST)
+  reason       String      @default("Closed for operations")
+  experienceId String?
+  experience   Experience? @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  createdAt    DateTime    @default(now())
+
+  @@unique([date, experienceId])
+}
+
+model Enquiry {
+  id                String   @id @default(cuid())
+  reference         String   @unique
+  idempotencyKey    String   @unique
+  fullName          String
+  whatsappPhone     String
+  preferredDate     String
+  preferredTime     String
+  totalGuests       Int
+  pickupArea        String?
+  notes             String?
+  marketingConsent  Boolean  @default(false)
+  status            String   @default("NEW") // "NEW" | "CONTACTED" | "CONFIRMED" | "COMPLETED" | "CANCELLED"
+  itemsJson         String   // Snapshot of selected items & quoted rates at submission
+  knownSubtotalInr  Int      @default(0)
+  unpricedItemsJson String   @default("[]")
+  discountInr       Int      @default(0)
+  whatsappMessage   String
+  adminNotes        String?
+  campaignSource    String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model BannerAd {
+  id             String   @id @default(cuid())
+  title          String
+  placement      String   // "HOME_TOP" | "PACKAGES_MID" | "FOOTER_PROMO"
+  creativeUrl    String
+  mobileImageUrl String?
+  altText        String
+  destinationUrl String
+  priority       Int      @default(0)
+  startDate      String   // YYYY-MM-DD
+  endDate        String   // YYYY-MM-DD
+  paused         Boolean  @default(false)
+  isSponsored    Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model SiteSettings {
+  id               String   @id @default("default")
+  siteName         String   @default("SRC Watersports")
+  tagline          String   @default("Pick a package or build your own day on the water.")
+  phonePrimary     String   @default("+91 88300 32376")
+  phoneSecondary   String   @default("+91 80808 94849")
+  whatsappDigits   String?  // Digits only, e.g. 918830032376
+  whatsappVerified Boolean  @default(false)
+  instagramHandle  String   @default("@srcwatersports")
+  businessAddress  String   @default("Calangute - Baga Beach Belt, North Goa, India")
+  ga4Id            String?
+  googleAdsId      String?
+  metaPixelId      String?
+  adsenseClientId  String?
+  retentionDays    Int      @default(365)
+  updatedAt        DateTime @updatedAt
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  actorEmail   String
+  action       String
+  entityType   String
+  entityId     String
+  summary      String
+  previousJson String?
+  createdAt    DateTime @default(now())
+}
