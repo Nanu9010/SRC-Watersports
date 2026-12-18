@@ -169,6 +169,8 @@ export async function POST(req: NextRequest) {
       fullName: fullName!.trim(),
       whatsappPhone: whatsappPhone!.trim(),
       totalGuests: totalGuests!,
+      preferredDate: preferredDate!,
+      preferredTime: preferredTime || 'Flexible',
       pickupArea,
       notes,
       summary,

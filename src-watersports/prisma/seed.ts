@@ -29,7 +29,7 @@ async function main() {
       phonePrimary: '+91 88300 32376',
       phoneSecondary: '+91 80808 94849',
       whatsappDigits: '918830032376',
-      whatsappVerified: false, // Owner must verify in /admin before enabling Click to Chat
+      whatsappVerified: true, // Confirmed owner number for direct Click to Chat
       instagramHandle: '@srcwatersports',
       businessAddress: 'Calangute - Baga Beach Belt, North Goa, India',
       retentionDays: 365,

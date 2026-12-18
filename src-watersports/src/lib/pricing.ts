@@ -155,6 +155,8 @@ export interface WhatsAppMessageInput {
   fullName: string
   whatsappPhone: string
   totalGuests: number
+  preferredDate?: string | null
+  preferredTime?: string | null
   pickupArea?: string | null
   notes?: string | null
   summary: CalculatedTripSummary
@@ -169,6 +171,11 @@ export function buildWhatsAppMessage(input: WhatsAppMessageInput): string {
     `WhatsApp — ${input.whatsappPhone}`,
     `Guests — ${input.totalGuests}`,
   ]
+
+  if (input.preferredDate || input.preferredTime) {
+    const slot = [input.preferredDate, input.preferredTime].filter(Boolean).join(', ')
+    lines.push(`Preferred slot — ${slot} IST`)
+  }
 
   if (input.pickupArea && input.pickupArea.trim().length > 0) {
     lines.push(`Pickup — ${input.pickupArea.trim()}`)

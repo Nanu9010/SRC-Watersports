@@ -53,6 +53,8 @@ describe('SRC Watersports Acceptance Tests', () => {
       fullName: 'Aarav & Meera',
       whatsappPhone: '+91 9876543210',
       totalGuests: 4,
+      preferredDate: '2099-12-25',
+      preferredTime: '09:00 AM',
       pickupArea: 'Calangute',
       notes: 'Line 1: Vegetarian lunch\nLine 2: Need life jackets',
       summary,
@@ -60,6 +62,7 @@ describe('SRC Watersports Acceptance Tests', () => {
 
     expect(msg).toContain('Enquiry #SRC-TEST01')
     expect(msg).toContain('Name — Aarav & Meera')
+    expect(msg).toContain('Preferred slot — 2099-12-25, 09:00 AM IST')
     expect(msg).toContain('Known subtotal — ₹9,996')
     expect(msg).toContain('Price to confirm — Jet Ski Ride in Goa')
     expect(msg).toContain('Line 1: Vegetarian lunch\nLine 2: Need life jackets')

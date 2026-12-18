@@ -51,6 +51,8 @@ test('calculates package for 4 + solo quote-only ride for 2 and preserves ₹, &
     fullName: 'Aarav & Meera',
     whatsappPhone: '+91 9876543210',
     totalGuests: 4,
+    preferredDate: '2099-12-25',
+    preferredTime: '09:00 AM',
     pickupArea: 'Calangute',
     notes: 'Line 1: Vegetarian lunch\nLine 2: Need life jackets',
     summary,
@@ -58,6 +60,7 @@ test('calculates package for 4 + solo quote-only ride for 2 and preserves ₹, &
 
   assert.ok(msg.includes('Enquiry #SRC-TEST01'))
   assert.ok(msg.includes('Name — Aarav & Meera'))
+  assert.ok(msg.includes('Preferred slot — 2099-12-25, 09:00 AM IST'))
   assert.ok(msg.includes('Known subtotal — ₹9,996'))
   assert.ok(msg.includes('Price to confirm — Jet Ski Ride in Goa'))
   assert.ok(msg.includes('Line 1: Vegetarian lunch\nLine 2: Need life jackets'))
