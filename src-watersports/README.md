@@ -2,6 +2,10 @@
 
 Mobile-first Next.js (App Router) + TypeScript + Prisma website for **SRC Watersports** (Goa & Malvan), with an itemised trip planner, WhatsApp Click-to-Chat enquiry handoff, and a private `/admin` dashboard.
 
+## Enquiry automation design
+
+[How the agents handle a trip](docs/enquiry-agents.md) covers the guest journey, the private operations queue, recovery, evaluation and an optional future reservation service. The [offline rehearsal](docs/rehearse-enquiry.mjs) uses synthetic data. Neither changes the running site.
+
 ## Local Development
 
 ```bash
